@@ -4,6 +4,9 @@
  * Nothing in `components/` hardcodes copy: each section receives its content as
  * props from `app/page.tsx`, which imports this file. Swapping this module for a
  * CMS fetch later means changing one import and keeping the same shapes.
+ *
+ * Sources: personal data, projects 01-04 and the skills groups come from
+ * Abdeltawwab's CV. Projects 05-06 are from his GitHub profile README.
  */
 
 export type NavItem = { label: string; href: string };
@@ -30,6 +33,8 @@ export type Project = {
   slug: string;
   index: string;
   title: string;
+  /** Where the work was done, when the CV attributes it to a company. */
+  company?: string;
   summary: string;
   tech: string[];
   motif: ProjectMotif;
@@ -121,7 +126,7 @@ export const site: SiteContent = {
       { name: "FastAPI", src: "/logos/fastapi.svg" },
       { name: "Docker", src: "/logos/docker.svg" },
       { name: "PostgreSQL", src: "/logos/postgresql.svg" },
-      { name: "Streamlit", src: "/logos/streamlit.svg" },
+      { name: "Qdrant", src: "/logos/qdrant.svg" },
       { name: "TensorFlow", src: "/logos/tensorflow.svg" },
       { name: "PyTorch", src: "/logos/pytorch.svg" },
     ],
@@ -150,7 +155,7 @@ export const site: SiteContent = {
 
   stats: [
     { value: "02", label: "Roles right now", icon: "briefcase" },
-    { value: "05", label: "Featured projects", icon: "folder" },
+    { value: "06", label: "Featured projects", icon: "folder" },
     { value: "2024", label: "BSc, Helwan University", icon: "graduation" },
     { value: "Cairo", label: "Based in Egypt", icon: "pin" },
   ],
@@ -160,34 +165,43 @@ export const site: SiteContent = {
     heading: "Tools I work with",
     groups: [
       {
-        title: "Core & machine learning",
+        title: "Core & ML skills",
         icon: "cpu",
-        items: ["Python", "SQL", "PostgreSQL", "Scikit-learn", "TensorFlow", "PyTorch", "NLP", "Computer vision"],
+        items: [
+          "Python",
+          "SQL",
+          "Postgres",
+          "EDA",
+          "Data preprocessing",
+          "Machine learning",
+          "Deep learning",
+          "NLP",
+          "Scikit-learn",
+          "TensorFlow",
+          "PyTorch",
+        ],
       },
       {
-        title: "Agentic AI",
+        title: "Agentic AI & LLMs",
         icon: "sparkles",
-        items: ["LangChain", "LangGraph", "CrewAI", "MCP", "n8n", "Pydantic"],
+        items: [
+          "RAG",
+          "OCR",
+          "LangChain",
+          "LangGraph",
+          "CrewAI",
+          "MCP",
+          "n8n",
+          "Fine-tuning",
+          "Vector DBs (Qdrant, Chroma)",
+          "Model evaluation (RAGAS)",
+          "Pydantic",
+        ],
       },
       {
-        title: "Retrieval",
-        icon: "network",
-        items: ["RAG", "Hybrid search", "Qdrant", "Chroma", "RAGAS", "Fine-tuning", "OCR"],
-      },
-      {
-        title: "Backend",
-        icon: "server",
-        items: ["FastAPI", "REST APIs", "Streamlit", "Git & GitHub"],
-      },
-      {
-        title: "Cloud & deployment",
+        title: "Cloud & MLOps",
         icon: "cloud",
-        items: ["Docker", "Microsoft Azure", "VPS", "CI/CD"],
-      },
-      {
-        title: "Data",
-        icon: "database",
-        items: ["Vector databases", "EDA", "Data preprocessing", "Model evaluation"],
+        items: ["FastAPI", "REST APIs", "Git & GitHub", "Docker", "VPS", "Microsoft Azure", "CI/CD"],
       },
     ],
   },
@@ -197,29 +211,51 @@ export const site: SiteContent = {
     heading: "Some of my recent work",
     items: [
       {
-        slug: "advanced-arabic-rag",
+        slug: "business-intelligence-assistant",
         index: "01",
-        title: "Advanced Arabic RAG",
+        title: "Business Intelligence Assistant (Multi-Agents)",
         summary:
-          "Arabic-first retrieval over complex documents with tables and structured data: hybrid search, several retrieval strategies, and LangGraph routing that picks one per query. Evaluated with RAGAS and served through Streamlit.",
-        tech: ["Python", "LangChain", "LangGraph", "Qdrant", "RAGAS"],
-        motif: "rings",
-        href: "https://github.com/AbdelTawwab-Ahmed/Advanced-Arabic-RAG",
+          "A multi-agent BI platform built on LangGraph that turns natural-language questions in Arabic and English into SQL-driven analysis, interactive visualisations, business insights and recommendations, with specialised agents coordinated through MCP.",
+        tech: ["Python", "LangGraph", "LangChain", "PostgreSQL", "MCP", "Pydantic"],
+        motif: "layers",
+        href: "https://github.com/AbdelTawwab-Ahmed/Business-Intelligence-Assistant",
       },
       {
         slug: "pr-review-assistant",
         index: "02",
-        title: "PR Review Assistant",
+        title: "PR Review Assistant (Multi-Agents)",
+        company: "Global Brands Group",
         summary:
-          "Multi-agent review for GitHub pull requests: four specialised agents under a LangGraph supervisor, MCP and the GitHub API for repository access, and a human-in-the-loop gate before any GitHub action runs.",
-        tech: ["Python", "LangGraph", "MCP", "GitHub API", "Docker"],
+          "An autonomous multi-agent system that reviews GitHub pull requests: it analyses code, runs tests and generates actionable review comments through the GitHub API and MCP, on an orchestrator-worker design with a human-in-the-loop approval step.",
+        tech: ["Python", "LangGraph", "LangChain", "MCP", "GitHub API", "Docker"],
         motif: "nodes",
         href: "https://github.com/AbdelTawwab-Ahmed/PR-Assistant-Multi-Agents",
       },
       {
-        slug: "multi-source-rag",
+        slug: "advanced-arabic-rag",
         index: "03",
-        title: "Multi-Source RAG",
+        title: "Advanced Arabic RAG System",
+        company: "Global Brands Group",
+        summary:
+          "A multilingual RAG system for English and diverse Arabic dialects: LlamaParse for complex nested documents, structure- and table-aware chunking, and an adaptive LangGraph retrieval pipeline with hybrid search, query rewriting, multi-query retrieval, HyDE, query decomposition and Cohere reranking, evaluated with RAGAS.",
+        tech: ["Python", "LangGraph", "LlamaIndex", "Qdrant", "Cohere", "BM25", "Gemini", "RAGAS", "Docker"],
+        motif: "rings",
+        href: "https://github.com/AbdelTawwab-Ahmed/Advanced-Arabic-RAG",
+      },
+      {
+        slug: "abs-ai",
+        index: "04",
+        title: "AI Storytelling SaaS Product",
+        company: "ABS.AI",
+        summary:
+          "Contributed to an AI-powered emotional storytelling SaaS platform using LLMs and expressive voice synthesis, building NLP pipelines and RESTful APIs with FastAPI and Gemini for real-time story generation and narration.",
+        tech: ["Python", "NLP", "LLMs", "FastAPI", "Gemini", "Whisper"],
+        motif: "wave",
+      },
+      {
+        slug: "multi-source-rag",
+        index: "05",
+        title: "Multi-Source RAG System",
         summary:
           "Ingests documents from several sources into one vector store, with conversational memory, metadata-based source filtering and citations.",
         tech: ["Python", "LangChain", "ChromaDB"],
@@ -228,22 +264,13 @@ export const site: SiteContent = {
       },
       {
         slug: "smart-search-assistant",
-        index: "04",
-        title: "Smart Search Assistant",
+        index: "06",
+        title: "Smart Search Assistant Agent",
         summary:
           "An autonomous research agent that orchestrates web search, calculations and persistent notes as tools through LangGraph.",
         tech: ["Python", "LangChain", "LangGraph", "Gemini", "Pydantic"],
         motif: "compass",
         href: "https://github.com/AbdelTawwab-Ahmed/Smart-Search-Assistant-Agent",
-      },
-      {
-        slug: "abs-ai",
-        index: "05",
-        title: "AI Storytelling SaaS — ABS.AI",
-        summary:
-          "Contributed to an AI storytelling platform that generates and narrates stories with expressive voice synthesis. Built NLP pipelines and FastAPI endpoints with Gemini, and worked on integration and deployment preparation.",
-        tech: ["Python", "Gemini", "FastAPI", "NLP", "Whisper"],
-        motif: "wave",
       },
     ],
   },
@@ -272,7 +299,12 @@ export const site: SiteContent = {
           href: "https://www.linkedin.com/in/abdel-tawwab-ahmed",
           icon: "linkedin",
         },
-        { label: "Email", value: "mohamedahmed17122000@gmail.com", href: "mailto:mohamedahmed17122000@gmail.com", icon: "mail" },
+        {
+          label: "Email",
+          value: "mohamedahmed17122000@gmail.com",
+          href: "mailto:mohamedahmed17122000@gmail.com",
+          icon: "mail",
+        },
       ],
     },
   },

@@ -70,11 +70,16 @@ environment variables, no build overrides. Node 22 per `engines`.
 
 ## Content sources
 
-- Personal data: the CV supplied by Abdeltawwab (name, title, location, email,
-  LinkedIn, GitHub, roles, education, languages, stack). No phone number.
-- Projects: the five entries in his GitHub profile README
-  (github.com/AbdelTawwab-Ahmed): Advanced Arabic RAG, PR Review Assistant,
-  Multi-Source RAG, Smart Search Assistant, AI Storytelling SaaS — ABS.AI.
+- Personal data and the skills groups: the CV supplied by Abdeltawwab (name,
+  title, location, email, LinkedIn, GitHub, roles, education, languages, and the
+  three skill groups: Core & ML skills, Agentic AI & LLMs, Cloud & MLOps).
+  No phone number.
+- Projects 01-04: the CV's own project entries and wording, with the company
+  attribution the CV gives (Global Brands Group for PR Review Assistant and
+  Advanced Arabic RAG System, ABS.AI for the storytelling product).
+- Projects 05-06 (Multi-Source RAG System, Smart Search Assistant Agent): his
+  GitHub profile README, github.com/AbdelTawwab-Ahmed. Kept because they are
+  real, public work the CV does not list.
 
 ## Known gaps
 

@@ -85,9 +85,11 @@ export function ProjectCard({ project, order }: { project: Project; order: numbe
         <svg viewBox="0 0 120 120" aria-hidden className="absolute right-5 top-1/2 h-[104px] w-[104px] -translate-y-1/2 opacity-90">
           <Motif kind={project.motif} />
         </svg>
-        <span className="absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
-          {project.slug.replace(/-/g, " ")}
-        </span>
+        {project.company ? (
+          <span className="absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+            {project.company}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-6">
