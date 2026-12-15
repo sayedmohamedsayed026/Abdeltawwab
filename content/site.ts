@@ -65,6 +65,8 @@ export type SiteContent = {
     /** Portrait shown in the hero. Null falls back to the initials disc. */
     portrait: string | null;
     portraitAlt: string;
+    /** True for a transparent-background cutout (frameless). False frames it as a 4:5 photo card. */
+    portraitCutout: boolean;
   };
   nav: NavItem[];
   navCta: Cta;
@@ -106,8 +108,9 @@ export const site: SiteContent = {
     lead: "AI & Automation Engineer in Cairo. I work on generative AI, advanced retrieval and multi-agent workflows, mostly in Python, and the FastAPI backends that serve them.",
     primaryCta: { label: "View my work", href: "#work" },
     resume: { label: "Download CV", href: null },
-    portrait: "/portrait.jpg",
-    portraitAlt: "Abdeltawwab Ahmed holding his graduation certificate",
+    portrait: "/portrait-headshot.png",
+    portraitAlt: "Abdeltawwab Ahmed",
+    portraitCutout: true,
   },
 
   nav: [

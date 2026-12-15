@@ -68,30 +68,45 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
               className="absolute -inset-x-4 -inset-y-6 rounded-[2.5rem] bg-[radial-gradient(120%_120%_at_30%_15%,rgba(139,92,246,0.5)_0%,rgba(76,29,149,0.32)_45%,transparent_72%)] blur-2xl"
             />
 
-            <div className="relative ml-auto w-[86%] overflow-hidden rounded-[1.35rem] border border-white/10 bg-surface shadow-[0_50px_120px_-45px_rgba(124,92,248,0.85)]">
-              <div className="relative aspect-[4/5]">
-                {profile.portrait ? (
+            {profile.portrait && profile.portraitCutout ? (
+              <div className="relative ml-auto w-[88%]">
+                <div className="relative aspect-[990/1280]">
                   <Image
                     src={profile.portrait}
                     alt={profile.portraitAlt}
                     fill
                     priority
-                    sizes="(min-width: 1024px) 390px, 84vw"
-                    className="object-cover object-[50%_18%]"
+                    sizes="(min-width: 1024px) 400px, 86vw"
+                    className="object-contain object-bottom opacity-90 [-webkit-mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
                   />
-                ) : (
-                  <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_32%_24%,#a78bfa_0%,#7c5cf8_36%,#4c1d95_72%,#2a1065_100%)]">
-                    <span className="text-[clamp(3.5rem,9vw,5.5rem)] font-extrabold tracking-[-0.05em] text-white/25">
-                      {profile.initials}
-                    </span>
-                  </div>
-                )}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-[#050a17]/55 via-transparent to-transparent"
-                />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="relative ml-auto w-[86%] overflow-hidden rounded-[1.35rem] border border-white/10 bg-surface shadow-[0_50px_120px_-45px_rgba(124,92,248,0.85)]">
+                <div className="relative aspect-[4/5]">
+                  {profile.portrait ? (
+                    <Image
+                      src={profile.portrait}
+                      alt={profile.portraitAlt}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 390px, 84vw"
+                      className="object-cover object-[50%_18%]"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_32%_24%,#a78bfa_0%,#7c5cf8_36%,#4c1d95_72%,#2a1065_100%)]">
+                      <span className="text-[clamp(3.5rem,9vw,5.5rem)] font-extrabold tracking-[-0.05em] text-white/25">
+                        {profile.initials}
+                      </span>
+                    </div>
+                  )}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-[#050a17]/55 via-transparent to-transparent"
+                  />
+                </div>
+              </div>
+            )}
 
             <div
               aria-hidden
@@ -106,7 +121,7 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
           <CodeCard
             title={codeCard.title}
             rows={codeCard.rows}
-            className="relative z-10 mx-auto -mt-10 w-[300px] max-w-full sm:mx-0 sm:-mt-9 sm:w-[290px] sm:max-w-[290px]"
+            className="relative z-10 mx-auto -mt-10 w-[300px] max-w-full sm:mx-0 sm:-mt-12 sm:w-[290px] sm:max-w-[290px]"
           />
         </div>
       </div>
