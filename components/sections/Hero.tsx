@@ -106,7 +106,7 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
           <CodeCard
             title={codeCard.title}
             rows={codeCard.rows}
-            className="relative mx-auto -mt-10 w-[300px] max-w-full sm:absolute sm:-bottom-16 sm:left-[-10%] sm:mx-0 sm:-mt-0 sm:w-[290px] sm:max-w-[290px]"
+            className="relative z-10 mx-auto -mt-10 w-[300px] max-w-full sm:mx-0 sm:-mt-9 sm:w-[290px] sm:max-w-[290px]"
           />
         </div>
       </div>
