@@ -27,10 +27,13 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
 
           <StaggerItem>
             <h1 className="mt-6 text-balance text-[clamp(1.9rem,3vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.035em]">
-              <span className="block">
+              <span className="block">{profile.headline.greeting}</span>
+              <span className="mt-1 block">
                 {profile.headline.lead} <span className="text-gradient">{profile.firstName}</span>
               </span>
-              <span className="mt-1 block">{profile.headline.line}</span>
+              <span data-statement className="mt-2 block text-[0.8em] leading-[1.35] tracking-[-0.02em]">
+                {profile.headline.statement}
+              </span>
             </h1>
           </StaggerItem>
 

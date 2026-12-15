@@ -57,7 +57,7 @@ export type SiteContent = {
     role: string;
     location: string;
     eyebrow: string;
-    headline: { lead: string; line: string };
+    headline: { greeting: string; lead: string; statement: string };
     lead: string;
     primaryCta: Cta;
     /** Set `href` to a hosted CV to show the "Download CV" button. */
@@ -102,8 +102,9 @@ export const site: SiteContent = {
     location: "Cairo, Egypt",
     eyebrow: "AI & Automation Engineer",
     headline: {
-      lead: "Hi, I'm",
-      line: "I build RAG systems and agents.",
+      greeting: "Hi,",
+      lead: "I'm",
+      statement: "I build RAG systems, agents, and automation workflows.",
     },
     lead: "AI & Automation Engineer in Cairo. I work on generative AI, advanced retrieval and multi-agent workflows, mostly in Python, and the FastAPI backends that serve them.",
     primaryCta: { label: "View my work", href: "#work" },
