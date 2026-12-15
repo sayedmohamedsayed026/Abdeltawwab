@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import type { SiteContent } from "@/content/site";
 import { Button } from "@/components/ui/Button";
@@ -61,30 +62,40 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
         </StaggerGroup>
 
         <div className="relative mx-auto w-full max-w-[380px] lg:max-w-none">
-          <div className="relative aspect-square">
-            <div aria-hidden className="absolute inset-2 rounded-full bg-accent/25 blur-[70px]" />
+          <div className="relative">
             <div
               aria-hidden
-              className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_32%_24%,#a78bfa_0%,#7c5cf8_36%,#4c1d95_72%,#2a1065_100%)] shadow-[0_50px_120px_-40px_rgba(124,92,248,0.75)]"
+              className="absolute -inset-x-4 -inset-y-6 rounded-[2.5rem] bg-[radial-gradient(120%_120%_at_30%_15%,rgba(139,92,246,0.5)_0%,rgba(76,29,149,0.32)_45%,transparent_72%)] blur-2xl"
             />
-            <div aria-hidden className="absolute inset-[3%] rounded-full ring-1 ring-white/15" />
-            {profile.portrait ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={profile.portrait}
-                alt={profile.name}
-                className="absolute inset-[3%] h-[94%] w-[94%] rounded-full object-cover"
-              />
-            ) : (
-              <div className="absolute inset-[3%] grid place-items-center rounded-full pb-[18%] pr-[10%]">
-                <span className="text-[clamp(3.5rem,9vw,5.5rem)] font-extrabold tracking-[-0.05em] text-white/25">
-                  {profile.initials}
-                </span>
+
+            <div className="relative ml-auto w-[86%] overflow-hidden rounded-[1.35rem] border border-white/10 bg-surface shadow-[0_50px_120px_-45px_rgba(124,92,248,0.85)]">
+              <div className="relative aspect-[4/5]">
+                {profile.portrait ? (
+                  <Image
+                    src={profile.portrait}
+                    alt={profile.portraitAlt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 390px, 84vw"
+                    className="object-cover object-[50%_18%]"
+                  />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_32%_24%,#a78bfa_0%,#7c5cf8_36%,#4c1d95_72%,#2a1065_100%)]">
+                    <span className="text-[clamp(3.5rem,9vw,5.5rem)] font-extrabold tracking-[-0.05em] text-white/25">
+                      {profile.initials}
+                    </span>
+                  </div>
+                )}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-[#050a17]/55 via-transparent to-transparent"
+                />
               </div>
-            )}
+            </div>
+
             <div
               aria-hidden
-              className="absolute left-0 top-0 h-24 w-24 opacity-40"
+              className="absolute -left-1 top-4 h-24 w-24 opacity-40"
               style={{
                 backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.45) 1px, transparent 1px)",
                 backgroundSize: "12px 12px",
@@ -95,7 +106,7 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
           <CodeCard
             title={codeCard.title}
             rows={codeCard.rows}
-            className="relative mx-auto -mt-10 w-[88%] max-w-[320px] sm:absolute sm:-bottom-10 sm:right-[-6%] sm:mx-0 sm:-mt-0 sm:w-[70%] sm:max-w-[292px] lg:-right-8"
+            className="relative mx-auto -mt-10 w-[300px] max-w-full sm:absolute sm:-bottom-16 sm:left-[-10%] sm:mx-0 sm:-mt-0 sm:w-[290px] sm:max-w-[290px]"
           />
         </div>
       </div>

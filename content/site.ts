@@ -62,8 +62,9 @@ export type SiteContent = {
     primaryCta: Cta;
     /** Set `href` to a hosted CV to show the "Download CV" button. */
     resume: { label: string; href: string | null };
-    /** Set to an image path (e.g. "/portrait.jpg") to replace the initials disc. */
+    /** Portrait shown in the hero. Null falls back to the initials disc. */
     portrait: string | null;
+    portraitAlt: string;
   };
   nav: NavItem[];
   navCta: Cta;
@@ -105,7 +106,8 @@ export const site: SiteContent = {
     lead: "AI & Automation Engineer in Cairo. I work on generative AI, advanced retrieval and multi-agent workflows, mostly in Python, and the FastAPI backends that serve them.",
     primaryCta: { label: "View my work", href: "#work" },
     resume: { label: "Download CV", href: null },
-    portrait: null,
+    portrait: "/portrait.jpg",
+    portraitAlt: "Abdeltawwab Ahmed holding his graduation certificate",
   },
 
   nav: [
