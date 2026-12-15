@@ -24,7 +24,7 @@ export function CodeCard({ title, rows, className }: CodeCardProps) {
         <span className="ml-auto font-mono text-[10.5px] tracking-[0.12em] text-muted">{title}</span>
       </div>
 
-      <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-[1.85] text-[#c9d3ea]">
+      <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-[1.85] text-[#c9d3ea] max-[359px]:text-[10.5px]">
         <code>
           <span className="text-[#7c8ba8]">const</span> <span className="text-[#c4b5fd]">engineer</span>{" "}
           <span className="text-[#7c8ba8]">=</span> {"{"}

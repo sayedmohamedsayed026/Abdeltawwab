@@ -69,7 +69,7 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
             />
 
             {profile.portrait && profile.portraitCutout ? (
-              <div className="relative ml-auto w-[88%]">
+              <div className="relative mx-auto w-[88%] lg:mr-0 lg:ml-auto">
                 <div className="relative aspect-[990/1280]">
                   <Image
                     src={profile.portrait}
@@ -121,7 +121,7 @@ export function Hero({ profile, techRow, codeCard }: HeroProps) {
           <CodeCard
             title={codeCard.title}
             rows={codeCard.rows}
-            className="relative z-10 mx-auto -mt-10 w-[300px] max-w-full sm:mx-0 sm:-mt-12 sm:w-[290px] sm:max-w-[290px]"
+            className="relative z-10 mx-auto -mt-10 w-full max-w-[300px] sm:mx-0 sm:-mt-12 sm:w-[290px] sm:max-w-[290px]"
           />
         </div>
       </div>
